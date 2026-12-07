@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment Management System</title>
+</head>
+<body>
+
+    <h1>Clinic Appointment Management System</h1>
+
+    <nav>
+        <a href="#">Dashboard</a>
+        <a href="#">Patients</a>
+        <a href="#">Appointments</a>
+    </nav>
+<main>
+    <h2>Welcome to the Clinic Dashboard</h2>
+    <p>Manage your patients and appointments in one place.</p>
+
+    <section>
+        <h3>Register a New Patient</h3>
+
+        <form id="patientForm">
+
+            <label>First Name</label>
+            <input type="text" id="firstName" required>
+
+            <label>Last Name</label>
+            <input type="text" id="lastName" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phoneNumber" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" required>
+
+            <button type="submit">Register Patient</button>
+
+        </form>
+    </section>
+
+<section>
+    <h3>Registered Patients</h3>
+
+    <button id="loadPatients">View Patients</button>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="patientTableBody">
+        </tbody>
+    </table>
+
+<section>
+    <h3>Book an Appointment</h3>
+
+    <form id="appointmentForm">
+
+        <label>Select Patient</label>
+        <select id="appointmentPatient" required>
+            <option value="">Choose a patient</option>
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date" id="appointmentDate" required>
+
+        <label>Appointment Time</label>
+        <input type="time" id="appointmentTime" required>
+
+        <label>Reason for Appointment</label>
+        <input type="text" id="appointmentReason"
+               placeholder="e.g. General check-up" required>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+</section>
+
+<section>
+    <h3>Scheduled Appointments</h3>
+
+    <button id="loadAppointments">View Appointments</button>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Reason</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="appointmentTableBody"></tbody>
+    </table>
+</section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
