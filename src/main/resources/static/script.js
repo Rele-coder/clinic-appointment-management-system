@@ -1,4 +1,3 @@
-
 const patientForm = document.getElementById("patientForm");
 
 patientForm.addEventListener("submit", async function(event) {
@@ -420,4 +419,6 @@ actionsCell.appendChild(cancelButton);
         alert(error.message);
     }
 
-});
+});// End of the appointment loading event listener
+
+loadAppointmentsButton.click(); // Load appointments when the page opens

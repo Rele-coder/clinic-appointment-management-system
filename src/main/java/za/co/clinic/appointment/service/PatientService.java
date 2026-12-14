@@ -1,10 +1,8 @@
-
 package za.co.clinic.appointment.service;
 
 import org.springframework.stereotype.Service;
 import za.co.clinic.appointment.entity.Patient;
 import za.co.clinic.appointment.repository.PatientRepository;
-import org.springframework.web.bind.annotation.PutMapping;
 import java.util.List;
 
 @Service

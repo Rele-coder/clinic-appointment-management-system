@@ -3,112 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Clinic Appointment Management System</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>Clinic Appointment Management System</h1>
+<div class="app-layout">
 
-    <nav>
-        <a href="#">Dashboard</a>
-        <a href="#">Patients</a>
-        <a href="#">Appointments</a>
-    </nav>
-<main>
-    <h2>Welcome to the Clinic Dashboard</h2>
-    <p>Manage your patients and appointments in one place.</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-    <section>
-        <h3>Register a New Patient</h3>
+        <h2>ClinicCare</h2>
 
-        <form id="patientForm">
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#patients">Patients</a>
+            <a href="#appointments">Appointments</a>
+        </nav>
 
-            <label>First Name</label>
-            <input type="text" id="firstName" required>
+    </aside>
 
-            <label>Last Name</label>
-            <input type="text" id="lastName" required>
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
 
-            <label>Phone Number</label>
-            <input type="tel" id="phoneNumber" required>
+        <header class="top-header">
+            <h1>Clinic Appointment Management System</h1>
+        </header>
 
-            <label>Email Address</label>
-            <input type="email" id="email" required>
+        <main id="dashboard">
 
-            <button type="submit">Register Patient</button>
+           <div class="welcome-section">
+    <div>
+        <h2>Welcome to the Clinic Dashboard</h2>
+        <p>Manage your patients and appointments in one place.</p>
+    </div>
 
-        </form>
-    </section>
+    <p id="currentDate"></p>
+</div>
 
-<section>
-    <h3>Registered Patients</h3>
+            <!-- DASHBOARD OVERVIEW -->
+            <section class="dashboard-overview">
 
-    <button id="loadPatients">View Patients</button>
+                <h3>Dashboard Overview</h3>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Phone Number</th>
-                <th>Email</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+                <div class="dashboard-cards">
 
-        <tbody id="patientTableBody">
-        </tbody>
-    </table>
+                    <div class="dashboard-card">
+                        <h4>Total Patients</h4>
+                        <p id="totalPatients">0</p>
+                    </div>
 
-<section>
-    <h3>Book an Appointment</h3>
+                    <div class="dashboard-card">
+                        <h4>Total Appointments</h4>
+                        <p id="totalAppointments">0</p>
+                    </div>
 
-    <form id="appointmentForm">
+                    <div class="dashboard-card">
+                        <h4>Upcoming Appointments</h4>
+                        <p id="upcomingAppointments">0</p>
+                    </div>
 
-        <label>Select Patient</label>
-        <select id="appointmentPatient" required>
-            <option value="">Choose a patient</option>
-        </select>
+                </div>
 
-        <label>Appointment Date</label>
-        <input type="date" id="appointmentDate" required>
+            </section>
 
-        <label>Appointment Time</label>
-        <input type="time" id="appointmentTime" required>
 
-        <label>Reason for Appointment</label>
-        <input type="text" id="appointmentReason"
-               placeholder="e.g. General check-up" required>
+            <!-- REGISTER A NEW PATIENT -->
+            <section>
 
-        <button type="submit">Book Appointment</button>
+                <h3>Register a New Patient</h3>
 
-    </form>
-</section>
+                <form id="patientForm">
 
-<section>
-    <h3>Scheduled Appointments</h3>
+                    <label>First Name</label>
+                    <input type="text" id="firstName" required>
 
-    <button id="loadAppointments">View Appointments</button>
+                    <label>Last Name</label>
+                    <input type="text" id="lastName" required>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Patient</th>
-                <th>Date</th>
-                <th>Time</th>
-                <th>Status</th>
-                <th>Reason</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+                    <label>Phone Number</label>
+                    <input type="tel" id="phoneNumber" required>
 
-        <tbody id="appointmentTableBody"></tbody>
-    </table>
-</section>
+                    <label>Email Address</label>
+                    <input type="email" id="email" required>
 
-</main>
+                    <button type="submit">Register Patient</button>
+
+                </form>
+
+            </section>
+
+
+            <!-- REGISTERED PATIENTS -->
+            <section id="patients">
+
+                <h3>Registered Patients</h3>
+
+                <button id="loadPatients">View Patients</button>
+
+                <table border="1" cellpadding="10">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientTableBody"></tbody>
+
+                </table>
+
+            </section>
+
+
+            <!-- BOOK AN APPOINTMENT -->
+            <section>
+
+                <h3>Book an Appointment</h3>
+
+                <form id="appointmentForm">
+
+                    <label>Select Patient</label>
+
+                    <select id="appointmentPatient" required>
+                        <option value="">Choose a patient</option>
+                    </select>
+
+                    <label>Appointment Date</label>
+                    <input type="date" id="appointmentDate" required>
+
+                    <label>Appointment Time</label>
+                    <input type="time" id="appointmentTime" required>
+
+                    <label>Reason for Appointment</label>
+
+                    <input
+                        type="text"
+                        id="appointmentReason"
+                        placeholder="e.g. General check-up"
+                        required
+                    >
+
+                    <button type="submit">Book Appointment</button>
+
+                </form>
+
+            </section>
+
+
+            <!-- SCHEDULED APPOINTMENTS -->
+            <section id="appointments">
+
+                <h3>Scheduled Appointments</h3>
+
+                <button id="loadAppointments">View Appointments</button>
+
+                <table border="1" cellpadding="10">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTableBody"></tbody>
+
+                </table>
+
+            </section>
+
+                </main>
+
+        <footer class="site-footer">
+            <p>© 2026 ClinicCare. All rights reserved.</p>
+            <p>Clinic Appointment Management System</p>
+        </footer>
+
+    </div>
+</div>
 <script src="script.js"></script>
+
 </body>
 </html>
